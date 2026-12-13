@@ -68,8 +68,6 @@ ai-interviewer/
     └── pubspec.yaml
 ```
 
-Your uploaded Flutter filenames include `chat_screen(3).dart`, `mic_service(3).dart`, `playback_service(2).dart`, and `websocket_service(3).dart`. Rename them to the conventional names above only if those match the imports and layout in your actual project.
-
 ## Prerequisites
 
 - Python 3.10+ (use the version compatible with your installed Google Gen AI SDK)
@@ -130,8 +128,6 @@ PORT=8000
 
 Use model IDs that are currently available to your Google AI project. The defaults in code may change or may not be available for every account.
 
-**Never commit `.env` or a real API key.** Commit only a placeholder-only `.env.example`. If a real key has ever been committed or shared, revoke it and create a replacement.
-
 ### 4. Start FastAPI
 
 From the backend directory, run:
@@ -163,8 +159,6 @@ From the Flutter project directory:
 flutter pub get
 flutter run
 ```
-
-The Dart code currently uses `http://127.0.0.1:8000/resume` for resume uploads and `ws://127.0.0.1:8000/ws` for the interview WebSocket.
 
 **Update these URLs for your environment:**
 
@@ -229,18 +223,6 @@ The backend can also send status messages such as `turn_complete`, `interrupted`
 
 The microphone service captures mono PCM 16-bit audio at 16 kHz. The playback service configures SoLoud for mono 16-bit little-endian audio at 24 kHz. Confirm that the configured Gemini Live model emits audio in the format expected by the player; mismatched sample rates or formats can affect playback speed and quality.
 
-## Important Implementation Notes
-
-- **Resume privacy:** The backend deletes the uploaded resume file after parsing, but extracted resume details are sent to the AI model and passed to the interview session. Tell users how their information is processed.
-- **No database:** The current code does not save interview history or resume data in a persistent database.
-- **Temporary storage:** `uploaded_files/` is used during parsing and should be excluded from Git.
-- **Camera:** The UI displays a camera preview. In the uploaded Flutter code, camera frames are not currently sent through the WebSocket, even though the backend has a video-message branch.
-- **Mic/camera buttons:** The camera widget currently changes the button icons/states; verify or add the actual hardware enable/disable behavior before describing those controls as fully functional.
-- **Model configuration:** Ensure the parser and live-interview model IDs are supported by your Google AI project.
-- **File validation:** The backend checks MIME type. Browser uploads can sometimes send generic MIME types; test PDF and DOCX uploads in each target platform.
-- **Production security:** Restrict CORS to trusted origins, add request/upload limits and authentication if needed, and avoid exposing the backend or API key unnecessarily.
-- **Cloud hosting:** FastAPI can be deployed to a container host such as Google Cloud Run, but configure WebSocket session timeouts, concurrency, secrets, and client URLs for production. GitHub Pages can host a Flutter web frontend, but it cannot run the FastAPI backend.
-
 ## Troubleshooting
 
 | Problem | Things to check |
@@ -251,17 +233,6 @@ The microphone service captures mono PCM 16-bit audio at 16 kHz. The playback se
 | No audio is heard | Check microphone permissions, WebSocket messages, Gemini model access, audio sample rate/format, and player initialization. |
 | Works on emulator but not on a phone | Replace `127.0.0.1` with the computer's reachable LAN address. |
 | Browser blocks the connection | Check CORS and use secure `wss://` when the frontend is served over HTTPS. |
-
-## Roadmap Ideas
-
-- Interview feedback and scoring
-- Support for selectable job roles and difficulty levels
-- Interview summaries and downloadable reports
-- Authentication and saved interview history
-- More complete camera controls and real-time video streaming
-- Improved error handling and connection/session lifecycle management
-
-These are possible improvements, not claims that the features are already implemented.
 
 ## Contributing
 
@@ -274,7 +245,7 @@ Issues, suggestions, and pull requests are welcome.
 
 ## License
 
-No license is specified by the uploaded files. Add a `LICENSE` file and update this section once you choose how others may use and distribute the project.
+MIT License
 
 ---
 
